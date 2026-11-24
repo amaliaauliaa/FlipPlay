@@ -3,20 +3,41 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AddToCollectionRequest;
+use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateProgressRequest;
 use App\Http\Resources\MediaResource;
 use App\Http\Resources\UserResource;
 use App\Models\Media;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class UserController extends Controller
 {
-    /** GET /api/users */
-    public function index(): AnonymousResourceCollection
+    // ---------------------------------------------------------------
+    // CRUD User
+    // ---------------------------------------------------------------
+
+    /** GET /api/users  (opsional: ?search=budi) */
+    public function index(Request $request): AnonymousResourceCollection
     {
-        return UserResource::collection(User::withCount('media')->paginate(10));
+        $users = User::query()
+            ->search($request->string('search')->trim()->toString())
+            ->withCount('media')
+            ->orderBy('name')
+            ->paginate(10)
+            ->withQueryString();
+
+        return UserResource::collection($users);
+    }
+
+    /** POST /api/users */
+    public function store(StoreUserRequest $request): JsonResponse
+    {
+        $user = User::create($request->validated());
+
+        return (new UserResource($user))->response()->setStatusCode(201);
     }
 
     /** GET /api/users/{user} */
@@ -27,10 +48,35 @@ class UserController extends Controller
         return new UserResource($user);
     }
 
-    /** GET /api/users/{user}/collection - media milik user beserta progress */
-    public function collection(User $user): AnonymousResourceCollection
+    /** PATCH /api/users/{user} */
+    public function update(StoreUserRequest $request, User $user): UserResource
     {
-        $media = $user->media()->orderBy('title')->paginate(10);
+        $user->update($request->validated());
+
+        return new UserResource($user);
+    }
+
+    /** DELETE /api/users/{user} */
+    public function destroy(User $user): JsonResponse
+    {
+        $user->delete(); // koleksinya ikut terhapus (cascadeOnDelete di pivot)
+
+        return response()->json(['message' => 'User deleted successfully']);
+    }
+
+    // ---------------------------------------------------------------
+    // Koleksi media milik user (custom actions)
+    // ---------------------------------------------------------------
+
+    /** GET /api/users/{user}/collection  (opsional: ?search=monster ?type=anime) */
+    public function collection(Request $request, User $user): AnonymousResourceCollection
+    {
+        $media = $user->media()
+            ->search($request->string('search')->trim()->toString())
+            ->ofType($request->string('type')->toString())
+            ->orderBy('title')
+            ->paginate(10)
+            ->withQueryString();
 
         return MediaResource::collection($media)->additional([
             'user' => ['id' => $user->id, 'name' => $user->name],

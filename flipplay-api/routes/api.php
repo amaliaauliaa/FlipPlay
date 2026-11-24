@@ -4,13 +4,10 @@ use App\Http\Controllers\MediaController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Standard CRUD untuk Media (index, show, store, update, destroy)
+// Standard CRUD (index, show, store, update, destroy)
 Route::apiResource('media', MediaController::class)
     ->parameters(['media' => 'media']);
-
-// Users
-Route::get('/users', [UserController::class, 'index']);
-Route::get('/users/{user}', [UserController::class, 'show']);
+Route::apiResource('users', UserController::class);
 
 // Custom actions: koleksi media milik user (relasi many-to-many)
 Route::get('/users/{user}/collection', [UserController::class, 'collection']);

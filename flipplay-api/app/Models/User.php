@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -27,7 +28,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password' => 'hashed', // password otomatis di-hash saat disimpan
         ];
     }
 
@@ -37,5 +38,14 @@ class User extends Authenticatable
         return $this->belongsToMany(Media::class)
             ->withPivot('progress')
             ->withTimestamps();
+    }
+
+    // Query scope: cari berdasarkan nama atau email
+    public function scopeSearch(Builder $query, string $keyword): Builder
+    {
+        return $query->when($keyword !== '', fn (Builder $q) => $q->where(
+            fn (Builder $w) => $w->where('name', 'like', "%{$keyword}%")
+                ->orWhere('email', 'like', "%{$keyword}%")
+        ));
     }
 }

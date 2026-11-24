@@ -23,7 +23,8 @@ class MediaController extends Controller
             ->withCount('users')
             ->when($request->boolean('with_users'), fn ($query) => $query->with('users')) // eager loading
             ->orderBy('title')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return MediaResource::collection($media);
     }
