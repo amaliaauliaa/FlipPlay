@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover anime, manga, drama and light novels on FlipPlay.">
+  <title>The Vibe Grid - FlipPlay</title>
+  <link href="./output.css" rel="stylesheet">
+  <link rel="icon" href="./images/Quirky Black-and-White Profile Doodle.png" type="image/png">
+</head>
+
+<body class="theme-bg theme-text antialiased">
+  <header class="sticky top-0 z-10 border-b theme-border theme-surface backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+        <img src="./images/Quirky Black-and-White Profile Doodle.png" alt="FlipPlay logo" class="h-8 w-8">
+        <span>Flip<span class="theme-primary">Play</span></span>
+      </a>
+
+      <ul class="hidden gap-8 text-sm md:flex">
+        <li><a href="index.html" class="hover:opacity-70">Home</a></li>
+        <li><a href="vibe-grid.html" aria-current="page" class="theme-primary font-semibold">Explore</a></li>
+        <li><a href="index.html#signup" class="hover:opacity-70">Sign up</a></li>
+      </ul>
+
+      <a href="index.html#signup" class="cursor-pointer rounded-full theme-primary-bg theme-on-primary px-4 py-2 text-sm font-semibold transition-colors duration-200">Join Waitlist</a>
+
+    </nav>
+  </header>
+
+
+  <main class="mx-auto max-w-6xl px-6 py-12">
+
+    <section>
+      <h1 class="text-center text-4xl font-bold">The Vibe Grid</h1>
+      <p class="theme-muted mx-auto mt-3 max-w-xl text-center">
+        Discover your next favorite. Search by title, pick a type, or choose an aura that matches your mood.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-4">
+        <label for="search" class="sr-only">Search titles</label>
+        <input
+          id="search"
+          type="search"
+          placeholder="Search anime, manga, drama, light novels..."
+          class="theme-focus theme-surface w-full rounded-lg border theme-border p-3">
+
+        <div>
+          <p class="theme-muted mb-2 text-xs">Type</p>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Type filters">
+            <button type="button" data-type="all" aria-pressed="true" class="type-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">All</button>
+            <button type="button" data-type="anime" aria-pressed="false" class="type-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">Anime</button>
+            <button type="button" data-type="manga" aria-pressed="false" class="type-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">Manga</button>
+            <button type="button" data-type="drama" aria-pressed="false" class="type-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">Drama</button>
+            <button type="button" data-type="novel" aria-pressed="false" class="type-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">Light Novels</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="theme-muted mb-2 text-xs">Aura</p>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Aura filters">
+            <button type="button" data-aura="all" aria-pressed="true" class="aura-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">Any vibe</button>
+            <button type="button" data-aura="energy" aria-pressed="false" class="aura-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">High Energy</button>
+            <button type="button" data-aura="melancholy" aria-pressed="false" class="aura-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">Melancholy</button>
+            <button type="button" data-aura="binge" aria-pressed="false" class="aura-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">Binge Mode</button>
+            <button type="button" data-aura="mind" aria-pressed="false" class="aura-btn cursor-pointer rounded-full border theme-border px-4 py-2 text-sm font-semibold">Mind-Bending</button>
+          </div>
+        </div>
+
+        <p id="result-count" class="theme-muted text-sm" aria-live="polite"></p>
+      </div>
+
+      <div id="status"></div>
+
+      <div id="vibe-grid" class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t theme-border py-6 text-center text-sm theme-muted">
+    <p>&copy; 2026 FlipPlay. Built for the Web Programming practicum hehe.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

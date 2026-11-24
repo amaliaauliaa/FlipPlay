@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+html {
+    scroll-behavior: smooth;
+}
+
+main section[id] {
+    scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+:root {
+    --bg: #0e1818;
+    --surface: #0f1111;
+    --surface-soft: #878787;
+
+    --text: #F5E9D0;
+    --text-muted: #C9C0AD;
+
+    --primary: #dad5ca;
+    --primary-hover: #D8BA63;
+
+    --secondary: #0475f7;
+    --secondary-hover: #8494A5;
+
+    --border: #4A4840;
+}
+
+.theme-bg {
+    background-color: var(--bg);
+}
+
+.theme-surface {
+    background-color: var(--surface);
+}
+
+.theme-surface-soft {
+    background-color: var(--surface-soft);
+}
+
+.theme-text {
+    color: var(--text);
+}
+
+.theme-muted {
+    color: var(--text-muted);
+}
+
+.theme-primary {
+    color: var(--primary);
+}
+
+.theme-primary-bg {
+    background-color: var(--primary);
+}
+
+.theme-primary-bg:hover {
+    background-color: var(--primary-hover);
+}
+
+.theme-secondary-bg {
+    background-color: var(--secondary);
+}
+
+.theme-feature-bg {
+    background-color: var(--secondary);
+}
+
+.theme-feature-bg:hover {
+    background-color: var(--secondary-hover);
+}
+
+.theme-border {
+    border-color: var(--border);
+}
+
+.theme-on-primary {
+    color: var(--bg);
+}
+
+.theme-dark-bg {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.theme-focus:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.aura-btn[aria-pressed="true"],
+.type-btn[aria-pressed="true"] {
+    background-color: var(--primary);
+    color: var(--bg);
+    border-color: var(--primary);
+}

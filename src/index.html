@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FlipPlay: watch anime & dramas, read manga & light novels in one app.">
+  <title>FlipPlay</title>
+  <link href="./output.css" rel="stylesheet">
+  <link rel="icon" href="./images/Quirky Black-and-White Profile Doodle.png" type="image/png">
+</head>
+
+<body class="theme-bg theme-text antialiased">
+  <header class="sticky top-0 z-10 border-b theme-border theme-surface backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+
+      <a href="#" class="flex items-center gap-2 text-xl font-bold">
+        <img src="./images/Quirky Black-and-White Profile Doodle.png" alt="FlipPlay logo" class="h-8 w-8">
+        <span>Flip<span class="theme-primary">Play</span></span>
+      </a>
+
+      <ul class="hidden gap-8 text-sm md:flex">
+        <li><a href="#features" class="hover:opacity-70">Features</a></li>
+        <li><a href="vibe-grid.html" class="hover:opacity-70">Explore</a></li>
+        <li><a href="#content" class="hover:opacity-70">Content</a></li>
+        <li><a href="#signup" class="hover:opacity-70">Sign up</a></li>
+      </ul>
+
+      <a href="#signup" class="cursor-pointer rounded-full theme-primary-bg theme-on-primary px-4 py-2 text-sm font-semibold transition-colors duration-200">Join Waitlist</a>
+
+    </nav>
+  </header>
+
+
+  <main>
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
+
+      <div class="text-center md:text-left">
+        <h1 class="text-4xl font-bold leading-tight sm:text-5xl">
+          Watch the story, then keep reading the book.
+        </h1>
+
+        <p class="theme-muted mt-5 text-lg">
+          FlipPlay brings anime and drama streaming together with manga and light novels.
+          One account, one app, no more jumping between tabs.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+          <a href="vibe-grid.html" class="cursor-pointer rounded-lg theme-primary-bg theme-on-primary px-6 py-3 font-semibold transition-colors duration-200">Discover your next favorite &rarr;</a>
+          <a href="#features" class="cursor-pointer rounded-lg theme-feature-bg theme-text px-6 py-3 font-semibold transition-colors duration-200">See features</a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto h-72 w-full max-w-lg sm:h-96">
+        <div class="group absolute left-0 top-8 h-56 w-40 -rotate-6 cursor-pointer overflow-hidden rounded-2xl shadow-xl sm:h-80 sm:w-60">
+          <img src="./images/AOT-Poster-Ymir.jpg" alt="Anime scene" class="h-full w-full object-cover">
+          <div class="absolute inset-0 bg-black/50 transition duration-300 group-hover:bg-transparent group-active:bg-transparent"></div>
+          <p class="absolute bottom-4 left-5 text-lg font-semibold text-white drop-shadow">Watch</p>
+        </div>
+
+        <div class="group absolute right-0 top-0 h-56 w-40 rotate-6 cursor-pointer overflow-hidden rounded-2xl shadow-xl sm:h-80 sm:w-60">
+          <img src="./images/MONSTER-Poster.jpg" alt="Manga cover" class="h-full w-full object-cover">
+          <div class="absolute inset-0 bg-black/50 transition duration-300 group-hover:bg-transparent group-active:bg-transparent"></div>
+          <p class="absolute bottom-4 left-5 text-lg font-semibold text-white drop-shadow">Read</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="features" class="border-y theme-border theme-surface-soft">
+      <div class="mx-auto max-w-6xl px-6 py-16">
+
+        <h2 class="text-center text-3xl font-bold">Why FlipPlay?</h2>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <article class="rounded-xl theme-surface p-6">
+            <h3 class="text-lg font-semibold">One account for everything</h3>
+            <p class="theme-muted mt-2">
+              Videos and reading live in the same place, so you don't need separate subscriptions.
+            </p>
+          </article>
+
+          <article class="rounded-xl theme-surface p-6">
+            <h3 class="text-lg font-semibold">Pick up anywhere</h3>
+            <p class="theme-muted mt-2">
+              Stop at a specific episode or chapter, then continue on another device.
+            </p>
+          </article>
+
+          <article class="rounded-xl theme-surface p-6">
+            <h3 class="text-lg font-semibold">Cross-format recommendations</h3>
+            <p class="theme-muted mt-2">
+              Love the anime? We'll show you the original manga or novel, and the other way around.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="content" class="mx-auto max-w-6xl px-6 py-16">
+
+      <h2 class="text-center text-3xl font-bold">What you can enjoy</h2>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="vibe-grid.html?type=anime" class="block">
+        <article class="group relative aspect-4/3 cursor-pointer overflow-hidden rounded-xl shadow-lg">
+          <img src="./images/Paprika-Landscape-Poster.jpg" alt="Paprika anime poster" class="h-full w-full object-cover">
+          <div class="absolute inset-0 bg-black/50 transition duration-300 group-hover:bg-transparent group-active:bg-transparent"></div>
+          <div class="absolute inset-x-4 bottom-4 p-4 text-white">
+            <h3 class="text-xl font-bold drop-shadow-lg">Anime</h3>
+            <p class="mt-2 text-sm drop-shadow-lg">From this season's new series to timeless classics.</p>
+          </div>
+        </article>
+        </a>
+
+        <a href="vibe-grid.html?type=drama" class="block">
+        <article class="group relative aspect-4/3 cursor-pointer overflow-hidden rounded-xl shadow-lg">
+          <img src="./images/Incantation-Drama-Landscape-Poster.jpg" alt="Incantation drama poster" class="h-full w-full object-cover">
+          <div class="absolute inset-0 bg-black/50 transition duration-300 group-hover:bg-transparent group-active:bg-transparent"></div>
+          <div class="absolute inset-x-4 bottom-4 p-4 text-white">
+            <h3 class="text-xl font-bold drop-shadow-lg">Drama</h3>
+            <p class="mt-2 text-sm drop-shadow-lg">Asian dramas with clean, accurate subtitles.</p>
+          </div>
+        </article>
+        </a>
+
+        <a href="vibe-grid.html?type=manga" class="block">
+        <article class="group relative aspect-4/3 cursor-pointer overflow-hidden rounded-xl shadow-lg">
+          <img src="./images/Junjiito-Landscape-Poster.jpg" alt="Junji Ito manga poster" class="h-full w-full object-cover">
+          <div class="absolute inset-0 bg-black/50 transition duration-300 group-hover:bg-transparent group-active:bg-transparent"></div>
+          <div class="absolute inset-x-4 bottom-4 p-4 text-white">
+            <h3 class="text-xl font-bold drop-shadow-lg">Manga</h3>
+            <p class="mt-2 text-sm drop-shadow-lg">Read chapter by chapter with a layout that's comfortable on small screens.</p>
+          </div>
+        </article>
+        </a>
+
+        <a href="vibe-grid.html?type=novel" class="block">
+        <article class="group relative aspect-4/3 cursor-pointer overflow-hidden rounded-xl shadow-lg">
+          <img src="./images/LightNovel-Landscape-Poster.jpg" alt="Light novel poster" class="h-full w-full object-cover">
+          <div class="absolute inset-0 bg-black/50 transition duration-300 group-hover:bg-transparent group-active:bg-transparent"></div>
+          <div class="absolute inset-x-4 bottom-4 p-4 text-white">
+            <h3 class="text-xl font-bold drop-shadow-lg">Light Novels</h3>
+            <p class="mt-2 text-sm drop-shadow-lg">The novels behind your favorite anime, ready to read anytime.</p>
+          </div>
+        </article>
+        </a>
+      </div>
+    </section>
+
+    <section id="signup" class="px-6 pb-20">
+      <div class="mx-auto max-w-xl rounded-2xl theme-surface p-8">
+
+        <h2 class="text-2xl font-bold">Be the first to know</h2>
+        <p class="theme-muted mt-2">
+          Fill in the form below and we'll let you know as soon as FlipPlay is ready.
+        </p>
+
+        <form class="mt-6 space-y-4">
+          <div>
+            <label for="name" class="mb-1 block text-sm">Name</label>
+            <input id="name" type="text" placeholder="Your name" required
+              class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+          </div>
+
+          <div>
+            <label for="email" class="mb-1 block text-sm">Email</label>
+            <input id="email" type="email" placeholder="emailku@email.com" required
+              class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+          </div>
+
+          <div>
+            <label for="interest" class="mb-1 block text-sm">Which do you like most?</label>
+            <select id="interest" class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+              <option>All of them</option>
+              <option>Anime</option>
+              <option>Drama</option>
+              <option>Manga</option>
+              <option>Light Novels</option>
+            </select>
+          </div>
+
+          <button type="submit"
+            class="w-full cursor-pointer rounded-lg theme-primary-bg theme-on-primary py-3 font-semibold transition-colors duration-200">
+            Join the waitlist
+          </button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t theme-border py-6 text-center text-sm theme-muted">
+    <p>&copy; 2026 FlipPlay. Built for the Web Programming practicum hehe.</p>
+  </footer>
+
+</body>
+</html>
