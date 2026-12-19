@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Add and manage FlipPlay content (creators only).">
+  <title>Creator Studio - FlipPlay</title>
+  <link href="./output.css" rel="stylesheet">
+  <link rel="icon" href="./images/Quirky Black-and-White Profile Doodle.png" type="image/png">
+</head>
+
+<body class="theme-bg theme-text antialiased">
+  <header class="sticky top-0 z-10 border-b theme-border theme-surface backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
+
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+        <img src="./images/Quirky Black-and-White Profile Doodle.png" alt="FlipPlay logo" class="h-8 w-8">
+        <span>Flip<span class="theme-primary">Play</span></span>
+      </a>
+
+      <ul id="nav-links" class="flex flex-wrap items-center gap-5 text-sm">
+        <li><a href="index.html" class="hover:opacity-70">Home</a></li>
+        <li><a href="catalog.html" class="hover:opacity-70">Catalog</a></li>
+        <li><a href="vibe-grid.html" class="hover:opacity-70">Discover</a></li>
+      </ul>
+
+      <!-- diisi js/nav.js: Login/Register atau nama user + role + Logout -->
+      <div id="nav-auth" class="flex flex-wrap items-center gap-3 text-sm"></div>
+
+    </nav>
+  </header>
+
+
+  <main class="mx-auto max-w-6xl px-6 py-10">
+
+    <!-- 1) pemeriksaan akses -->
+    <div id="studio-guard" class="py-16 text-center" role="status">
+      <div class="mx-auto h-6 w-6 animate-spin rounded-full border-2 theme-border border-t-transparent"></div>
+      <p class="theme-muted mt-3">Checking your access...</p>
+    </div>
+
+    <!-- 2) ditolak (login tapi bukan creator) -->
+    <div id="studio-denied" class="hidden mx-auto max-w-md rounded-2xl theme-surface p-8 text-center" role="alert">
+      <h1 class="text-2xl font-bold">Access denied</h1>
+      <p class="theme-muted mt-3">Creator Studio is only available for accounts with the creator role.</p>
+      <a href="catalog.html" class="theme-primary mt-6 inline-block underline">Back to the catalog</a>
+    </div>
+
+    <!-- 3) isi studio: baru ditampilkan setelah role terverifikasi creator -->
+    <div id="studio-content" class="hidden">
+      <h1 class="text-4xl font-bold">Creator Studio</h1>
+      <p class="theme-muted mt-2">Add new titles with a cover image, edit them, or remove them.</p>
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-5">
+
+        <section class="lg:col-span-2">
+          <form id="media-form" class="space-y-4 rounded-2xl theme-surface p-6" novalidate>
+            <h2 id="form-heading" class="text-xl font-bold">Add new media</h2>
+
+            <div id="form-message" role="alert" class="hidden"></div>
+
+            <div>
+              <label for="title" class="mb-1 block text-sm">Title</label>
+              <input id="title" name="title" type="text" class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+              <p data-error-for="title" class="mt-1 text-sm text-red-400"></p>
+            </div>
+
+            <div>
+              <label for="type" class="mb-1 block text-sm">Type</label>
+              <select id="type" name="type" class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+                <option value="anime">Anime</option>
+                <option value="drama">Drama</option>
+                <option value="manga">Manga</option>
+                <option value="novel">Light Novel</option>
+              </select>
+              <p data-error-for="type" class="mt-1 text-sm text-red-400"></p>
+            </div>
+
+            <div>
+              <label for="genres" class="mb-1 block text-sm">Genres <span class="theme-muted">(separate with commas)</span></label>
+              <input id="genres" name="genres" type="text" placeholder="Action, Drama" class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+              <p data-error-for="genres" class="mt-1 text-sm text-red-400"></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="score" class="mb-1 block text-sm">Score (0-10)</label>
+                <input id="score" name="score" type="number" step="0.1" class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+                <p data-error-for="score" class="mt-1 text-sm text-red-400"></p>
+              </div>
+              <div>
+                <label for="total_units" class="mb-1 block text-sm">Total units</label>
+                <input id="total_units" name="total_units" type="number" min="1" class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+                <p data-error-for="total_units" class="mt-1 text-sm text-red-400"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="creator" class="mb-1 block text-sm">Studio / country / author</label>
+              <input id="creator" name="creator" type="text" class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+              <p data-error-for="creator" class="mt-1 text-sm text-red-400"></p>
+            </div>
+
+            <div>
+              <label for="poster" class="mb-1 block text-sm">Cover image <span class="theme-muted">(jpg, png or webp, max 2 MB)</span></label>
+              <input id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp"
+                class="theme-focus w-full rounded-lg border theme-border theme-bg p-2 text-sm">
+              <p id="poster-hint" class="theme-muted mt-1 hidden text-xs">Leave empty to keep the current cover.</p>
+              <p data-error-for="poster" class="mt-1 text-sm text-red-400"></p>
+              <img id="poster-preview" alt="Selected cover preview" class="mt-3 hidden h-40 rounded-lg object-cover">
+            </div>
+
+            <div class="flex gap-3">
+              <button id="submit-btn" type="submit" class="w-full cursor-pointer rounded-lg theme-primary-bg theme-on-primary py-3 font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60">Add to catalog</button>
+              <button id="cancel-edit" type="button"
+                class="hidden cursor-pointer rounded-lg border theme-border px-4 font-semibold hover:opacity-70">Cancel</button>
+            </div>
+          </form>
+
+          <div id="upload-result"></div>
+        </section>
+
+        <section class="lg:col-span-3">
+          <h2 class="text-xl font-bold">All titles</h2>
+          <div id="studio-list" class="mt-4 space-y-3"></div>
+          <nav id="studio-pagination" class="mt-6 flex items-center justify-center gap-4" aria-label="Pagination"></nav>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="fixed bottom-4 right-4 z-20 max-w-sm space-y-2" aria-live="polite"></div>
+
+  <footer class="border-t theme-border py-6 text-center text-sm theme-muted">
+    <p>&copy; 2026 FlipPlay. Built for the Web Programming practicum hehe.</p>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/studio.js"></script>
+</body>
+</html>

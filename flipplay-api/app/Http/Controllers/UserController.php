@@ -13,13 +13,15 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
+/**
+ * Semua method di sini ada di balik auth:api.
+ * - index: hanya role creator (role:creator)
+ * - sisanya: hanya pemilik akun (middleware owner)
+ * Registrasi user baru sekarang lewat AuthController::register.
+ */
 class UserController extends Controller
 {
-    // ---------------------------------------------------------------
-    // CRUD User
-    // ---------------------------------------------------------------
-
-    /** GET /api/users  (opsional: ?search=budi) */
+    /** GET /api/users  (opsional: ?search=budi) - khusus creator */
     public function index(Request $request): AnonymousResourceCollection
     {
         $users = User::query()
@@ -32,14 +34,6 @@ class UserController extends Controller
         return UserResource::collection($users);
     }
 
-    /** POST /api/users */
-    public function store(StoreUserRequest $request): JsonResponse
-    {
-        $user = User::create($request->validated());
-
-        return (new UserResource($user))->response()->setStatusCode(201);
-    }
-
     /** GET /api/users/{user} */
     public function show(User $user): UserResource
     {
@@ -48,7 +42,7 @@ class UserController extends Controller
         return new UserResource($user);
     }
 
-    /** PATCH /api/users/{user} */
+    /** PATCH /api/users/{user} - role tidak bisa diubah lewat sini */
     public function update(StoreUserRequest $request, User $user): UserResource
     {
         $user->update($request->validated());
@@ -65,7 +59,7 @@ class UserController extends Controller
     }
 
     // ---------------------------------------------------------------
-    // Koleksi media milik user (custom actions)
+    // Koleksi media milik user
     // ---------------------------------------------------------------
 
     /** GET /api/users/{user}/collection  (opsional: ?search=monster ?type=anime) */

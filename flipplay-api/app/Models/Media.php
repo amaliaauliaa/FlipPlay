@@ -14,7 +14,7 @@ class Media extends Model
     // "media" bentuk jamak dan tunggalnya sama, jadi nama tabel ditulis eksplisit
     protected $table = 'media';
 
-    protected $fillable = ['title', 'type', 'genres', 'score', 'total_units', 'creator'];
+    protected $fillable = ['title', 'type', 'genres', 'score', 'total_units', 'creator', 'poster_path'];
 
     protected function casts(): array
     {
@@ -40,6 +40,15 @@ class Media extends Model
     protected function title(): Attribute
     {
         return Attribute::make(set: fn (string $value): string => trim($value));
+    }
+
+    // Accessor: URL publik poster (null kalau belum ada poster).
+    // asset() memakai host/port dari request, jadi tetap benar di 127.0.0.1:8000
+    protected function posterUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?string => $this->poster_path ? asset('storage/' . $this->poster_path) : null
+        );
     }
 
     // Accessor: sama seperti getType() di Modul 3

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log in to your FlipPlay account.">
+  <title>Login - FlipPlay</title>
+  <link href="./output.css" rel="stylesheet">
+  <link rel="icon" href="./images/Quirky Black-and-White Profile Doodle.png" type="image/png">
+</head>
+
+<body class="theme-bg theme-text antialiased">
+  <header class="sticky top-0 z-10 border-b theme-border theme-surface backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
+
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+        <img src="./images/Quirky Black-and-White Profile Doodle.png" alt="FlipPlay logo" class="h-8 w-8">
+        <span>Flip<span class="theme-primary">Play</span></span>
+      </a>
+
+      <ul id="nav-links" class="flex flex-wrap items-center gap-5 text-sm">
+        <li><a href="index.html" class="hover:opacity-70">Home</a></li>
+        <li><a href="catalog.html" class="hover:opacity-70">Catalog</a></li>
+        <li><a href="vibe-grid.html" class="hover:opacity-70">Discover</a></li>
+      </ul>
+
+      <!-- diisi js/nav.js: Login/Register atau nama user + role + Logout -->
+      <div id="nav-auth" class="flex flex-wrap items-center gap-3 text-sm"></div>
+
+    </nav>
+  </header>
+
+
+  <main class="mx-auto max-w-md px-6 py-12">
+    <h1 class="text-3xl font-bold">Welcome back</h1>
+    <p class="theme-muted mt-2">Log in to build your collection and pick up where you left off.</p>
+
+    <div id="form-message" role="alert" class="hidden"></div>
+
+    <form id="login-form" class="mt-6 space-y-4 rounded-2xl theme-surface p-8" novalidate>
+      <div>
+        <label for="email" class="mb-1 block text-sm">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="emailku@email.com"
+          class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+        <p data-error-for="email" class="mt-1 text-sm text-red-400"></p>
+      </div>
+
+      <div>
+        <label for="password" class="mb-1 block text-sm">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password"
+          class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+        <p data-error-for="password" class="mt-1 text-sm text-red-400"></p>
+      </div>
+
+      <button id="submit-btn" type="submit" class="w-full cursor-pointer rounded-lg theme-primary-bg theme-on-primary py-3 font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60">Login</button>
+    </form>
+
+    <p class="theme-muted mt-4 text-center text-sm">
+      No account yet? <a href="register.html" class="theme-primary underline">Register</a>
+    </p>
+  </main>
+
+  <footer class="border-t theme-border py-6 text-center text-sm theme-muted">
+    <p>&copy; 2026 FlipPlay. Built for the Web Programming practicum hehe.</p>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/login.js"></script>
+</body>
+</html>

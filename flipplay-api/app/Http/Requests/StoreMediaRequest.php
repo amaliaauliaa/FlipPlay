@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Dipakai untuk POST (store) dan PATCH (update).
+ * Dipakai Creator Studio untuk POST (store) dan PATCH (update).
  * POST  -> field wajib diisi (required)
  * PATCH -> field hanya divalidasi kalau dikirim (sometimes)
  */
@@ -15,7 +15,7 @@ class StoreMediaRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return true; // akses sudah dijaga middleware auth:api dan role:creator
     }
 
     public function rules(): array
@@ -40,6 +40,9 @@ class StoreMediaRequest extends FormRequest
             'score' => ['sometimes', 'nullable', 'numeric', 'between:0,10'],
             'total_units' => [$presence, 'integer', 'min:1'],
             'creator' => ['sometimes', 'nullable', 'string', 'max:255'],
+
+            // Upload poster: harus gambar jpg/jpeg/png/webp, maksimal 2 MB (2048 KB)
+            'poster' => ['sometimes', 'nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -53,6 +56,10 @@ class StoreMediaRequest extends FormRequest
             'genres.required' => 'At least one genre must be filled in',
             'score.between' => 'The score must be between 0 and 10',
             'total_units.min' => 'The total units must be at least 1',
+            'poster.image' => 'The poster must be an image',
+            'poster.mimes' => 'The poster must be a jpg, jpeg, png, or webp file',
+            'poster.max' => 'The poster may not be larger than 2 MB',
+            'poster.uploaded' => 'The poster failed to upload (the file may be too large)',
         ];
     }
 }

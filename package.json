@@ -1,7 +1,8 @@
 {
   "scripts": {
-    "dev": "tailwindcss -i ./src/main.css -o ./src/output.css --watch",
-    "build": "tailwindcss -i ./src/main.css -o ./src/output.css --minify"
+  "build:config": "node scripts/generate-config.mjs",
+  "dev": "tailwindcss -i ./src/main.css -o ./src/output.css --watch",
+  "build": "npm run build:config && tailwindcss -i ./src/main.css -o ./src/output.css --minify"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",

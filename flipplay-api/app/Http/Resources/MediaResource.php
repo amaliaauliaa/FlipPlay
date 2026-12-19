@@ -21,6 +21,10 @@ class MediaResource extends JsonResource
             'action' => $this->action_verb,
             'creator' => $this->creator,
 
+            // path di storage dan URL publiknya (null kalau belum ada poster)
+            'poster_path' => $this->poster_path,
+            'poster_url' => $this->poster_url,
+
             // hanya muncul kalau media diambil lewat koleksi user (pivot dimuat)
             'progress' => $this->whenPivotLoaded('media_user', fn () => $this->pivot->progress),
             'added_at' => $this->whenPivotLoaded('media_user', fn () => $this->pivot->created_at),

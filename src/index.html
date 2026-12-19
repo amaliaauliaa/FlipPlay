@@ -11,21 +11,22 @@
 
 <body class="theme-bg theme-text antialiased">
   <header class="sticky top-0 z-10 border-b theme-border theme-surface backdrop-blur">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
 
       <a href="#" class="flex items-center gap-2 text-xl font-bold">
         <img src="./images/Quirky Black-and-White Profile Doodle.png" alt="FlipPlay logo" class="h-8 w-8">
         <span>Flip<span class="theme-primary">Play</span></span>
       </a>
 
-      <ul class="hidden gap-8 text-sm md:flex">
+      <ul id="nav-links" class="flex flex-wrap items-center gap-5 text-sm">
         <li><a href="#features" class="hover:opacity-70">Features</a></li>
-        <li><a href="vibe-grid.html" class="hover:opacity-70">Explore</a></li>
         <li><a href="#content" class="hover:opacity-70">Content</a></li>
-        <li><a href="#signup" class="hover:opacity-70">Sign up</a></li>
+        <li><a href="catalog.html" class="hover:opacity-70">Catalog</a></li>
+        <li><a href="vibe-grid.html" class="hover:opacity-70">Discover</a></li>
       </ul>
 
-      <a href="#signup" class="cursor-pointer rounded-full theme-primary-bg theme-on-primary px-4 py-2 text-sm font-semibold transition-colors duration-200">Join Waitlist</a>
+      <!-- diisi js/nav.js: Login/Register atau nama user + role + Logout -->
+      <div id="nav-auth" class="flex flex-wrap items-center gap-3 text-sm"></div>
 
     </nav>
   </header>
@@ -147,44 +148,29 @@
       </div>
     </section>
 
+    <!-- Satu ajakan untuk mendaftar (menggantikan form waitlist + dua tombol "Sign up"/"Join Waitlist").
+         Isinya berubah sesuai status login (diatur js/landing.js). -->
     <section id="signup" class="px-6 pb-20">
-      <div class="mx-auto max-w-xl rounded-2xl theme-surface p-8">
+      <div class="mx-auto max-w-xl rounded-2xl theme-surface p-8 text-center">
+        <h2 class="text-2xl font-bold">Ready to start?</h2>
 
-        <h2 class="text-2xl font-bold">Be the first to know</h2>
-        <p class="theme-muted mt-2">
-          Fill in the form below and we'll let you know as soon as FlipPlay is ready.
-        </p>
-
-        <form class="mt-6 space-y-4">
-          <div>
-            <label for="name" class="mb-1 block text-sm">Name</label>
-            <input id="name" type="text" placeholder="Your name" required
-              class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+        <div id="cta-guest">
+          <p class="theme-muted mt-2">
+            Create a free account to build your own collection and pick up where you left off.
+          </p>
+          <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href="register.html" class="cursor-pointer rounded-lg theme-primary-bg theme-on-primary px-6 py-3 font-semibold transition-colors duration-200">Create account</a>
+            <a href="login.html" class="cursor-pointer rounded-lg border theme-border px-6 py-3 font-semibold hover:opacity-70">Login</a>
           </div>
+        </div>
 
-          <div>
-            <label for="email" class="mb-1 block text-sm">Email</label>
-            <input id="email" type="email" placeholder="emailku@email.com" required
-              class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
+        <div id="cta-user" class="hidden">
+          <p id="cta-user-text" class="theme-muted mt-2">Welcome back! Jump into the catalog and keep going.</p>
+          <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href="catalog.html" class="cursor-pointer rounded-lg theme-primary-bg theme-on-primary px-6 py-3 font-semibold transition-colors duration-200">Go to catalog</a>
+            <a id="cta-studio" href="studio.html" class="hidden cursor-pointer rounded-lg border theme-border px-6 py-3 font-semibold hover:opacity-70">Open Creator Studio</a>
           </div>
-
-          <div>
-            <label for="interest" class="mb-1 block text-sm">Which do you like most?</label>
-            <select id="interest" class="theme-focus w-full rounded-lg border theme-border theme-bg p-3">
-              <option>All of them</option>
-              <option>Anime</option>
-              <option>Drama</option>
-              <option>Manga</option>
-              <option>Light Novels</option>
-            </select>
-          </div>
-
-          <button type="submit"
-            class="w-full cursor-pointer rounded-lg theme-primary-bg theme-on-primary py-3 font-semibold transition-colors duration-200">
-            Join the waitlist
-          </button>
-        </form>
-
+        </div>
       </div>
     </section>
 
@@ -194,5 +180,9 @@
     <p>&copy; 2026 FlipPlay. Built for the Web Programming practicum hehe.</p>
   </footer>
 
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/landing.js"></script>
 </body>
 </html>

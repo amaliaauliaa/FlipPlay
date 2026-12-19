@@ -11,20 +11,21 @@
 
 <body class="theme-bg theme-text antialiased">
   <header class="sticky top-0 z-10 border-b theme-border theme-surface backdrop-blur">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
 
       <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
         <img src="./images/Quirky Black-and-White Profile Doodle.png" alt="FlipPlay logo" class="h-8 w-8">
         <span>Flip<span class="theme-primary">Play</span></span>
       </a>
 
-      <ul class="hidden gap-8 text-sm md:flex">
+      <ul id="nav-links" class="flex flex-wrap items-center gap-5 text-sm">
         <li><a href="index.html" class="hover:opacity-70">Home</a></li>
-        <li><a href="vibe-grid.html" aria-current="page" class="theme-primary font-semibold">Explore</a></li>
-        <li><a href="index.html#signup" class="hover:opacity-70">Sign up</a></li>
+        <li><a href="catalog.html" class="hover:opacity-70">Catalog</a></li>
+        <li><a href="vibe-grid.html" class="hover:opacity-70">Discover</a></li>
       </ul>
 
-      <a href="index.html#signup" class="cursor-pointer rounded-full theme-primary-bg theme-on-primary px-4 py-2 text-sm font-semibold transition-colors duration-200">Join Waitlist</a>
+      <!-- diisi js/nav.js: Login/Register atau nama user + role + Logout -->
+      <div id="nav-auth" class="flex flex-wrap items-center gap-3 text-sm"></div>
 
     </nav>
   </header>
@@ -36,6 +37,10 @@
       <h1 class="text-center text-4xl font-bold">The Vibe Grid</h1>
       <p class="theme-muted mx-auto mt-3 max-w-xl text-center">
         Discover your next favorite. Search by title, pick a type, or choose an aura that matches your mood.
+      </p>
+      <p class="theme-muted mx-auto mt-2 max-w-xl text-center text-sm">
+        These titles come from Kitsu and TVmaze to help you find something new.
+        Looking for what's available on FlipPlay? Open the <a href="catalog.html" class="theme-primary underline">Catalog</a>.
       </p>
 
       <div class="mt-8 flex flex-col gap-4">
@@ -82,6 +87,9 @@
     <p>&copy; 2026 FlipPlay. Built for the Web Programming practicum hehe.</p>
   </footer>
 
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/nav.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>
