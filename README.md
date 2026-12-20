@@ -168,12 +168,14 @@ Reset data: `php artisan migrate:fresh --seed`, lalu cek alur berikut di browser
 Backend di Railway, frontend di Vercel.
 
 - **Railway (Laravel):** Root Directory `/flipplay-api`, tambahkan database MySQL, isi variabel
-  (`APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `JWT_SECRET`, `DB_*`, `FILESYSTEM_DISK=public`,
-  `LOG_CHANNEL=stderr`, `CORS_ALLOWED_ORIGINS=https://<frontend>.vercel.app`), jalankan
+  (`APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://REPLACE_WITH_RAILWAY_API_DOMAIN`,
+  `APP_KEY=<secret-baru>`, `JWT_SECRET=<secret-baru>`, `DB_*`, `FILESYSTEM_DISK=public`,
+  `LOG_CHANNEL=stderr`, `LOG_STDERR_FORMATTER=\Monolog\Formatter\JsonFormatter`,
+  `CORS_ALLOWED_ORIGINS=https://REPLACE_WITH_VERCEL_FRONTEND_DOMAIN`), jalankan
   `php artisan migrate --force` dan `php artisan storage:link` di Shell, lalu pasang Volume di
   `/app/storage/app/public`.
 - **Vercel (frontend):** Build Command `npm run build`, Output Directory `src` (sudah di `vercel.json`),
-  environment variable `API_BASE_URL=https://<nama-api>.up.railway.app/api`.
+  environment variable `API_BASE_URL=https://REPLACE_WITH_RAILWAY_API_DOMAIN/api`.
 - Setelah dua-duanya hidup, pastikan domain Vercel ada di `CORS_ALLOWED_ORIGINS`.
 
 ## Catatan keamanan

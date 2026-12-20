@@ -167,73 +167,105 @@ function renderCards(list) {
   resultCount.textContent = `${loadWarning}Showing ${list.length} of ${allItems.length} titles`;
 
   if (list.length === 0) {
-    grid.innerHTML = `<p class="theme-muted col-span-full py-10 text-center">No titles match your vibe. Try another search, type or aura.</p>`;
+    grid.replaceChildren(createEmptyMessage("No titles match your vibe. Try another search, type or aura."));
     return;
   }
 
-  grid.innerHTML = list.map(createCard).join("");
+  grid.replaceChildren(...list.map(createCard));
 }
 
 function createCard(item) {
   const genres = item.genres.slice(0, 2).join(" · ");
   const length = item.length ? ` · ${item.length} ${item.unit}` : "";
 
-  const poster = item.image
-    ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" loading="lazy" class="aspect-3/4 w-full object-cover">`
-    : `<div class="theme-surface-soft aspect-3/4 w-full"></div>`;
+  let poster;
+  if (/^https?:\/\//i.test(item.image)) {
+    poster = document.createElement("img");
+    poster.src = item.image;
+    poster.alt = `${item.title} cover`;
+    poster.loading = "lazy";
+    poster.className = "aspect-3/4 w-full object-cover";
+  } else {
+    poster = document.createElement("div");
+    poster.className = "theme-surface-soft aspect-3/4 w-full";
+  }
 
-  return `
-    <article class="overflow-hidden rounded-xl border theme-border theme-surface">
-      <div class="relative">
-        ${poster}
-        <span class="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white">
-          ${typeLabels[item.type]}
-        </span>
-      </div>
-      <div class="p-4">
-        <h3 class="line-clamp-2 font-semibold">${escapeHtml(item.title)}</h3>
-        <p class="theme-muted mt-1 text-sm">★ ${item.score}${length}</p>
-        <p class="theme-muted mt-1 text-xs">${genres}</p>
-      </div>
-    </article>
-  `;
+  const posterWrap = document.createElement("div");
+  posterWrap.className = "relative";
+  posterWrap.append(poster);
+
+  const typeLabel = document.createElement("span");
+  typeLabel.className = "absolute left-2 top-2 rounded-full bg-black/60 px-2 py-1 text-xs text-white";
+  typeLabel.textContent = typeLabels[item.type] || item.type;
+  posterWrap.append(typeLabel);
+
+  const title = document.createElement("h3");
+  title.className = "line-clamp-2 font-semibold";
+  title.textContent = item.title;
+
+  const score = document.createElement("p");
+  score.className = "theme-muted mt-1 text-sm";
+  score.textContent = `★ ${item.score}${length}`;
+
+  const genreLine = document.createElement("p");
+  genreLine.className = "theme-muted mt-1 text-xs";
+  genreLine.textContent = genres;
+
+  const body = document.createElement("div");
+  body.className = "p-4";
+  body.append(title, score, genreLine);
+
+  const card = document.createElement("article");
+  card.className = "overflow-hidden rounded-xl border theme-border theme-surface";
+  card.append(posterWrap, body);
+  return card;
 }
 
-function escapeHtml(text) {
-  const div = document.createElement("div");
-  div.textContent = text;
-  return div.innerHTML;
+function createEmptyMessage(message) {
+  const empty = document.createElement("p");
+  empty.className = "theme-muted col-span-full py-10 text-center";
+  empty.textContent = message;
+  return empty;
 }
 
 function showLoading() {
-  grid.innerHTML = "";
+  grid.replaceChildren();
   resultCount.textContent = "";
   statusBox.classList.remove("hidden");
-  statusBox.innerHTML = `
-    <div class="flex items-center justify-center gap-3 py-10">
-      <div class="h-6 w-6 animate-spin rounded-full border-2 theme-border border-t-transparent"></div>
-      <p class="theme-muted">Loading titles...</p>
-    </div>
-  `;
+  const wrap = document.createElement("div");
+  wrap.className = "flex items-center justify-center gap-3 py-10";
+  const spinner = document.createElement("div");
+  spinner.className = "h-6 w-6 animate-spin rounded-full border-2 theme-border border-t-transparent";
+  const label = document.createElement("p");
+  label.className = "theme-muted";
+  label.textContent = "Loading titles...";
+  wrap.append(spinner, label);
+  statusBox.replaceChildren(wrap);
 }
 
 function showError(message) {
   resultCount.textContent = "";
   statusBox.classList.remove("hidden");
-  statusBox.innerHTML = `
-    <div class="py-10 text-center">
-      <p class="font-semibold">Couldn't load the titles.</p>
-      <p class="theme-muted mt-1 text-sm">${message}</p>
-      <button id="retry" class="theme-primary-bg theme-on-primary mt-4 cursor-pointer rounded-lg px-5 py-2 font-semibold">
-        Try again
-      </button>
-    </div>
-  `;
+  const wrap = document.createElement("div");
+  wrap.className = "py-10 text-center";
+  const heading = document.createElement("p");
+  heading.className = "font-semibold";
+  heading.textContent = "Couldn't load the titles.";
+  const detail = document.createElement("p");
+  detail.className = "theme-muted mt-1 text-sm";
+  detail.textContent = message;
+  const retry = document.createElement("button");
+  retry.id = "retry";
+  retry.className = "theme-primary-bg theme-on-primary mt-4 cursor-pointer rounded-lg px-5 py-2 font-semibold";
+  retry.textContent = "Try again";
+  retry.addEventListener("click", loadTitles);
+  wrap.append(heading, detail, retry);
+  statusBox.replaceChildren(wrap);
 }
 
 function hideStatus() {
   statusBox.classList.add("hidden");
-  statusBox.innerHTML = "";
+  statusBox.replaceChildren();
 }
 
 function setPressed(buttons, activeButton) {
