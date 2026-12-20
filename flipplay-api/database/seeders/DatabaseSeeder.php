@@ -12,25 +12,25 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(MediaSeeder::class);
 
-        // Semua akun seed memakai password: password
-        $budi = User::factory()->create([
-            'name' => 'Budi', 'email' => 'budi@email.com',
-            'password' => 'password', 'role' => User::ROLE_USER,
-        ]);
-        User::factory()->create([
-            'name' => 'Siti', 'email' => 'siti@email.com',
-            'password' => 'password', 'role' => User::ROLE_USER,
-        ]);
-        User::factory()->create([
-            'name' => 'Kreator FlipPlay', 'email' => 'creator@email.com',
-            'password' => 'password', 'role' => User::ROLE_CREATOR,
-        ]);
+        // Demo accounts are created directly so production seeding does not require Faker.
+        $budi = User::firstOrCreate(
+            ['email' => 'budi@email.com'],
+            ['name' => 'Budi', 'password' => 'password', 'role' => User::ROLE_USER],
+        );
+        User::firstOrCreate(
+            ['email' => 'siti@email.com'],
+            ['name' => 'Siti', 'password' => 'password', 'role' => User::ROLE_USER],
+        );
+        User::firstOrCreate(
+            ['email' => 'creator@email.com'],
+            ['name' => 'Kreator FlipPlay', 'password' => 'password', 'role' => User::ROLE_CREATOR],
+        );
 
         // Koleksi awal Budi, Siti dan Kreator dibiarkan kosong untuk dites
         $frieren = Media::where('type', 'anime')->where('title', 'like', 'Frieren%')->first();
         $monsterManga = Media::where('type', 'manga')->where('title', 'Monster')->first();
 
-        $budi->media()->attach([
+        $budi->media()->syncWithoutDetaching([
             $frieren->id => ['progress' => 12],
             $monsterManga->id => ['progress' => 80],
         ]);
